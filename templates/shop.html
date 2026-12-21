@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Магазин{% endblock %}
+{% block content %}
+<h1>Магазин</h1>
+<div class="grid">
+    {% for p in products %}
+    <div class="card">
+        <h2>{{ p.name }}</h2>
+        <p class="price">{{ "%.2f"|format(p.price) }} ₽</p>
+        <p class="desc">{{ p.description }}</p>
+        <p class="stock">В наличии: {{ p.stock }}</p>
+        {% if user %}
+        <form method="post" action="{{ url_for('buy_product', product_id=p.id) }}" class="buy-form">
+            <input type="number" name="quantity" value="1" min="1" max="{{ p.stock }}" required>
+            <button type="submit" class="btn">Купить</button>
+        </form>
+        {% else %}
+        <a class="btn" href="{{ url_for('register') }}">Купить (нужна регистрация)</a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

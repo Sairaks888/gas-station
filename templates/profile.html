@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+<h1>Профиль — {{ user.username }}</h1>
+<p>Роль: <b>{{ user.role }}</b></p>
+<p>Баланс: <b>{{ "%.2f"|format(user.balance) }} ₽</b></p>
+
+<h2>История покупок</h2>
+{% if orders %}
+<table class="table">
+    <thead>
+        <tr><th>Дата</th><th>Тип</th><th>Товар</th><th>Кол-во</th><th>Сумма</th></tr>
+    </thead>
+    <tbody>
+    {% for o in orders %}
+        <tr>
+            <td>{{ o.created_at }}</td>
+            <td>{{ "Топливо" if o.item_type == "fuel" else "Товар" }}</td>
+            <td>{{ o.item_name }}</td>
+            <td>{{ o.quantity }}</td>
+            <td>{{ "%.2f"|format(o.total) }} ₽</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Пока нет покупок.</p>
+{% endif %}
+{% endblock %}

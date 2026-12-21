@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Админ-панель{% endblock %}
+{% block content %}
+<h1>Админ-панель</h1>
+
+<h2> Пользователи</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Логин</th>
+            <th>Роль</th>
+            <th>Баланс</th>
+            <th>Выдать / списать</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.role }}</td>
+            <td>{{ "%.2f"|format(u.balance) }} ₽</td>
+            <td>
+                <form method="post" action="{{ url_for('add_balance') }}" class="inline-form">
+                    <input type="hidden" name="user_id" value="{{ u.id }}">
+                    <input type="number" name="amount" step="0.01" placeholder="Сумма" required>
+                    <button type="submit" class="btn small">OK</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2> Цены на топливо</h2>
+<table class="table">
+    <thead><tr><th>Топливо</th><th>Цена</th><th>Изменить</th></tr></thead>
+    <tbody>
+    {% for f in fuels %}
+        <tr>
+            <td>{{ f.name }}</td>
+            <td>{{ "%.2f"|format(f.price) }} ₽</td>
+            <td>
+                <form method="post" action="{{ url_for('update_price', fuel_id=f.id) }}" class="inline-form">
+                    <input type="number" name="price" step="0.01" min="0.01" value="{{ f.price }}" required>
+                    <button type="submit" class="btn small">Обновить</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2> Товары</h2>
+<table class="table">
+    <thead><tr><th>ID</th><th>Название</th><th>Цена</th><th>Остаток</th><th></th></tr></thead>
+    <tbody>
+    {% for p in products %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ "%.2f"|format(p.price) }} ₽</td>
+            <td>{{ p.stock }}</td>
+            <td>
+                <form method="post" action="{{ url_for('delete_product', product_id=p.id) }}">
+                    <button type="submit" class="btn small danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h3>Добавить товар</h3>
+<form method="post" action="{{ url_for('add_product') }}" class="form">
+    <label>Название <input type="text" name="name" required></label>
+    <label>Цена <input type="number" name="price" step="0.01" min="0.01" required></label>
+    <label>Остаток <input type="number" name="stock" min="0" value="10" required></label>
+    <label>Описание <textarea name="description" rows="2"></textarea></label>
+    <button type="submit" class="btn">Добавить</button>
+</form>
+
+<h2> Последние покупки</h2>
+<table class="table">
+    <thead><tr><th>Дата</th><th>Пользователь</th><th>Товар</th><th>Кол-во</th><th>Сумма</th></tr></thead>
+    <tbody>
+    {% for o in orders %}
+        <tr>
+            <td>{{ o.created_at }}</td>
+            <td>{{ o.username }}</td>
+            <td>{{ o.item_name }}</td>
+            <td>{{ o.quantity }}</td>
+            <td>{{ "%.2f"|format(o.total) }} ₽</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

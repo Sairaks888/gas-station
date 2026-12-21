@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Главная — АЗС{% endblock %}
+{% block content %}
+<h1>Наши цены на топливо</h1>
+
+<div class="grid">
+    {% for fuel in fuels %}
+    <div class="card">
+        <h2>{{ fuel.name }}</h2>
+        <p class="price">{{ "%.2f"|format(fuel.price) }} ₽ / л</p>
+        <p class="desc">{{ fuel.description }}</p>
+        {% if user %}
+            <a class="btn" href="{{ url_for('fuel_pay', fuel_id=fuel.id) }}">Заправиться</a>
+        {% else %}
+            <a class="btn" href="{{ url_for('register') }}">Заправиться</a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<h1>Товары в магазине</h1>
+<div class="grid">
+    {% for p in products %}
+    <div class="card">
+        <h2>{{ p.name }}</h2>
+        <p class="price">{{ "%.2f"|format(p.price) }} ₽</p>
+        <p class="desc">{{ p.description }}</p>
+        <p class="stock">В наличии: {{ p.stock }}</p>
+        {% if user %}
+            <a class="btn" href="{{ url_for('shop') }}">В магазин</a>
+        {% else %}
+            <a class="btn" href="{{ url_for('register') }}">Купить</a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

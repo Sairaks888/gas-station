@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Заправка {{ fuel.name }}{% endblock %}
+{% block content %}
+<h1>Заправка: {{ fuel.name }}</h1>
+<p>Цена за литр: <b>{{ "%.2f"|format(fuel.price) }} ₽</b></p>
+<p>Ваш баланс: <b>{{ "%.2f"|format(user.balance) }} ₽</b></p>
+
+<form method="post" class="form">
+    <label>Сколько литров?
+        <input type="number" name="liters" step="0.1" min="0.1" value="10" required>
+    </label>
+    <button type="submit" class="btn">Оплатить</button>
+</form>
+{% endblock %}
